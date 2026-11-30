@@ -7,7 +7,7 @@ Designed not to know anything about mqtt, just to read serial port
 This way, minimal changes need to be made when the data being streamed changes
 """
 
-COM_PORT = "COM5"
+COM_PORT = "COM6"
 BAUD_RATE = 115200 # arbitrary as mcu appears as USB CDC VCP, data moving at usb speed
 
 TOPICS = [ # same as Full_data struct in global.h
@@ -31,8 +31,8 @@ TOPICS = [ # same as Full_data struct in global.h
     ("aeolus/pressure/low", "pressure")
 ]
 
+ser = serial.Serial(COM_PORT, BAUD_RATE, timeout=1)
 async def read_port():
-    ser = serial.Serial(COM_PORT, BAUD_RATE, timeout=1)
     while True:
         raw_data = await asyncio.to_thread(ser.readline)
         line = raw_data.decode().strip()

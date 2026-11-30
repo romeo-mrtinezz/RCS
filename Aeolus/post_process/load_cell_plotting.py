@@ -2,6 +2,8 @@ import re
 import numpy as np
 import matplotlib.pyplot as plt
 
+plt.rcParams["savefig.dpi"] = 300
+
 def moving_average(data, window_size=10):
     kernel = np.ones(window_size) / window_size
 

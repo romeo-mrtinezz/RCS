@@ -33,6 +33,7 @@
 /* Private variables ---------------------------------------------------------*/
 uint8_t received_flag = 0;
 uint32_t received_length = 0;
+volatile uint8_t stream_state = 0;
 /* USER CODE END PV */
 
 /** @addtogroup STM32_USB_OTG_DEVICE_LIBRARY
@@ -278,6 +279,12 @@ static int8_t CDC_Receive_FS(uint8_t* Buf, uint32_t *Len)
 {
   /* USER CODE BEGIN 6 */
   USBD_CDC_SetRxBuffer(&hUsbDeviceFS, &Buf[0]);
+  if (Buf[0] == 1) {
+    stream_state = 1;
+  }
+  else if (Buf[0] == 0) {
+    stream_state = 0;
+  }
   USBD_CDC_ReceivePacket(&hUsbDeviceFS);
   received_flag = 1;
   received_length = *Len;

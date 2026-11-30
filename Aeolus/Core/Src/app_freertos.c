@@ -77,6 +77,7 @@ extern ADC_HandleTypeDef hadc2;
 extern uint8_t received_flag;
 extern uint32_t received_length;
 extern uint8_t UserRxBufferFS[APP_RX_DATA_SIZE];
+extern volatile uint8_t stream_state;
 
 // Pressure ----------------------------------------------
 extern volatile uint8_t pt_adc_flag;
@@ -411,7 +412,9 @@ void StartStream(void *argument)
         full_data.pitch_duty, full_data.yaw_duty,
         high_pressure, low_pressure
       );
-    CDC_Transmit_FS((uint8_t *)rfd_buf, strlen(rfd_buf));
+    if (stream_state) {
+      CDC_Transmit_FS((uint8_t *)rfd_buf, strlen(rfd_buf));
+    }
     HAL_GPIO_TogglePin(BLUE_LED_GPIO_Port, BLUE_LED_Pin);
     osMutexRelease(AttitudeMutexHandle);
     osDelay(95); // 10Hz, 100ms
